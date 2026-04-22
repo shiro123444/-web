@@ -1,0 +1,161 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './theme.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  html {
+    @apply overflow-x-hidden;
+  }
+  body {
+    @apply min-h-svh w-full bg-background text-foreground has-[div[data-variant='inset']]:bg-sidebar;
+  }
+
+  /* Override Radix scroll locking for sticky headers */
+  body[data-scroll-locked] {
+    overflow: unset !important;
+  }
+
+  /* Cursor pointer for buttons */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Prevent focus zoom on mobile devices */
+  @media screen and (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
+@utility no-scrollbar {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar for IE, Edge and Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+@utility faded-bottom {
+  @apply after:pointer-events-none after:absolute after:inset-s-0 after:bottom-0 after:hidden after:h-32 after:w-full after:rounded-b-2xl after:bg-[linear-gradient(180deg,transparent_10%,var(--background)_70%)] md:after:block;
+}
+
+/* ─── Party workbench custom styles ─── */
+
+/* Icon pill: larger, friendlier icon containers */
+@utility icon-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+}
+
+/* Stat highlight bar on cards */
+@utility stat-bar {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  border-radius: 0 4px 4px 0;
+  background: var(--primary);
+}
+
+/* Gradient hero */
+@utility hero-gradient {
+  background: linear-gradient(
+    135deg,
+    oklch(0.97 0.02 52 / 0.5) 0%,
+    oklch(0.98 0.015 155 / 0.3) 50%,
+    oklch(0.99 0.005 85 / 0.2) 100%
+  );
+
+  &:is(.dark *) {
+    background: linear-gradient(
+      135deg,
+      oklch(0.24 0.03 52 / 0.45) 0%,
+      oklch(0.21 0.02 155 / 0.25) 50%,
+      oklch(0.19 0.01 85 / 0.15) 100%
+    );
+  }
+}
+
+/* Glass card effect */
+@utility glass-card {
+  background: oklch(1 0 0 / 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid oklch(0.93 0.005 85);
+
+  &:is(.dark *) {
+    background: oklch(0.18 0.012 55 / 0.75);
+    border-color: oklch(1 0 0 / 8%);
+  }
+}
+
+/* Chat bubble styling */
+.chat-bubble-user {
+  background: linear-gradient(135deg, oklch(0.68 0.16 52), oklch(0.72 0.14 45));
+  color: white;
+  border-radius: 1.25rem 1.25rem 0.25rem 1.25rem;
+}
+
+.chat-bubble-assistant {
+  background: oklch(0.975 0.005 85);
+  border: 1px solid oklch(0.93 0.005 85);
+  border-radius: 1.25rem 1.25rem 1.25rem 0.25rem;
+}
+
+.dark .chat-bubble-assistant {
+  background: oklch(0.22 0.012 55);
+  border-color: oklch(1 0 0 / 8%);
+}
+
+/* styles.css */
+.CollapsibleContent {
+  overflow: hidden;
+}
+.CollapsibleContent[data-state='open'] {
+  animation: slideDown 300ms ease-out;
+}
+.CollapsibleContent[data-state='closed'] {
+  animation: slideUp 300ms ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-collapsible-content-height);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    height: var(--radix-collapsible-content-height);
+  }
+  to {
+    height: 0;
+  }
+}

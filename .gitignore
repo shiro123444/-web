@@ -1,0 +1,36 @@
+# dependencies
+node_modules/
+
+# build outputs
+dist/
+build/
+.vite/
+
+# runtime data
+*.log
+.env
+.env.local
+party-api/.runtime/
+party-docs/.runtime/
+party-ui/.tanstack/
+__pycache__/
+.ruff_cache/
+
+# local tooling state
+.claude/
+.codex
+.playwright-mcp/
+.qa/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# top-level generated screenshots and heavy local materials
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/*.pdf
+/*.wps
+/*.zip
